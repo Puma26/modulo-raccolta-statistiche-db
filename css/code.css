@@ -1,0 +1,132 @@
+/* Reset base */
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+html, body {
+    margin: 0;
+    padding: 0;
+    background-color: #e6e6e6;
+    color: #111111;
+    font-family: "Times New Roman", Times, Georgia, serif;
+    font-size: 16px;
+}
+
+/* Contenitore principale */
+main {
+    max-width: 1140px;
+    margin: 24px auto;
+    padding: 0 16px;
+}
+
+/* Fieldset e legend in stile classico */
+fieldset {
+    border: 1.5px solid #333333;
+    background-color: #e6e6e6;
+    margin: 0 0 16px 0;
+    padding: 14px 18px 18px 18px;
+}
+
+legend {
+    font-weight: 700;
+    font-size: 17px;
+    padding: 0 4px;
+    color: #000000;
+}
+
+/* Primo fieldset: i 10 input numerici su una riga */
+form > fieldset:first-of-type {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 10px;
+    padding-top: 18px;
+    padding-bottom: 22px;
+}
+
+form > fieldset:first-of-type input[type="number"] {
+    width: 82px;
+    height: 30px;
+    padding: 2px 6px;
+    font-family: "Times New Roman", Times, serif;
+    font-size: 16px;
+    background-color: #ffffff;
+    border: 1px solid #666666;
+    color: #000000;
+}
+
+/* Secondo e terzo fieldset: checkbox e radio button */
+form > fieldset:nth-of-type(2),
+form > fieldset:nth-of-type(3) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 18px;
+    padding-top: 16px;
+    padding-bottom: 18px;
+}
+
+/* Pulsanti Elabora e Salva / Azzera */
+button[type="submit"],
+button[type="reset"] {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 15px;
+    padding: 5px 10px;
+    background-color: #f0f0f0;
+    color: #000000;
+    border: 1px solid #767676;
+    border-radius: 2px;
+    cursor: pointer;
+    margin-right: 4px;
+    margin-bottom: 22px;
+}
+
+button[type="submit"]:hover,
+button[type="reset"]:hover {
+    background-color: #e2e2e2;
+}
+
+button[type="submit"]:active,
+button[type="reset"]:active {
+    background-color: #d4d4d4;
+}
+
+/* Sezione storico */
+main > div {
+    margin-top: 8px;
+}
+
+main > div fieldset {
+    padding: 14px 18px 22px 18px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #e6e6e6;
+    margin-top: 6px;
+}
+
+th, td {
+    border: 1px solid #333333;
+    padding: 6px 10px;
+    text-align: center;
+    font-size: 16px;
+}
+
+th {
+    font-weight: 700;
+}
+
+/* Adattamento schermi stretti */
+@media (max-width: 960px) {
+    form > fieldset:first-of-type input[type="number"] {
+        width: calc(20% - 8px);
+        min-width: 68px;
+    }
+
+    main > div fieldset {
+        overflow-x: auto;
+    }
+}
